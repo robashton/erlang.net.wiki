@@ -18,7 +18,7 @@ dotnet add package Erlang --version 1.0.0
 Define an entry point for your Erlang Application, the simplest one would be a single function returning a single value.
 
 ```csharp
-  using Erlang;
+using Erlang;
 
 namespace Acme {
   public class HelloWorld : IApp {
