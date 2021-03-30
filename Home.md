@@ -2,5 +2,6 @@
 
 Host the .NET VM inside the Erlang VM, hopefully this wiki will answer all of your burning questions.
 
-
 - [Getting Started](Getting-Started)
+- [Apps with args](IAppGeneric)
+- [TypeConversion](Type Conversion)
