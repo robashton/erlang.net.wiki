@@ -1,25 +1,6 @@
-The various examples so far have had applications return an *Object* from the Start function, and optionally take in arbitrary types as arguments.
+The various examples so far have had applications return an *Object* from the Start function, and optionally take in arbitrary types as arguments, this works because Erlang.NET automatically converts Erlang data types into dotnet types and vice versa when performing these calls.
 
-Both of these are the same thing as far as the Erlang type conversion is concerned, there are some rules however.
-
-## From Erlang to Dotnet
-
-- If a type is specified by the dotnet code (IApp<Targs>) then the runtime will do its utmost best to convert the Erlang type into that argument type, and fail the call otherwise
-- If a type is not specified by the dotnet code (IApp<Object>), then the runtime will inspect the Erlang term and work out what the appropriate type should be - pattern matching can then be used to cast it in the dotnet code
-- If the type specified is the special type *ErlNifTerm* then *no conversion will take place*, this term is valid only for the duration of the current call and it is expected that the user will extract the data they need during that call
-
-## From Dotnet to Erlang
-
-- If the type returned/passed in by the dotnet code is *ErlNifTerm* then no conversion is required, it will be returned *as is*
-- If the type specified/passed in by the dotnet code is anything else, the runtime will work out the best way to convert it over to Erlang
-
-There are several built-in types that Erlang.NET provides that get special handling in these rules
-
-- Atom: This represents an Erlang Atom, and is castable to/from String. Passed to Erlang this will yield an Atom being created
-- Pid: This represents an Erlang Pid, these are only created by Erlang, but can be passed into dotnet and used in future calls
-- ErlNifTerm: This represents an actual term in Erlang, and is only valid for a single call into dotnet - these are commonly passed into the system from Erlang but there *are* ways of constructing them using the Erlang.NET API. This is special low level stuff and should be avoided.
-
-Apart from this, Erlang.NET also performs the following conversions:
+Erlang.NET performs the following conversions:
 
 *From Erlang to .NET*
 
@@ -100,3 +81,22 @@ Ditto the other direction
 ```
 
 But *please* don't use this unless you really know what you're doing.
+
+There are some rules the runtime follows and some additional types that it special cases:
+
+## From Erlang to Dotnet
+
+- If a type is specified by the dotnet code (IApp<Targs>) then the runtime will do its utmost best to convert the Erlang type into that argument type, and fail the call otherwise
+- If a type is not specified by the dotnet code (IApp<Object>), then the runtime will inspect the Erlang term and work out what the appropriate type should be - pattern matching can then be used to cast it in the dotnet code
+- If the type specified is the special type *ErlNifTerm* then *no conversion will take place*, this term is valid only for the duration of the current call and it is expected that the user will extract the data they need during that call
+
+## From Dotnet to Erlang
+
+- If the type returned/passed in by the dotnet code is *ErlNifTerm* then no conversion is required, it will be returned *as is*
+- If the type specified/passed in by the dotnet code is anything else, the runtime will work out the best way to convert it over to Erlang
+
+There are several built-in types that Erlang.NET provides that get special handling in these rules
+
+- Atom: This represents an Erlang Atom, and is castable to/from String. Passed to Erlang this will yield an Atom being created
+- Pid: This represents an Erlang Pid, these are only created by Erlang, but can be passed into dotnet and used in future calls
+- ErlNifTerm: This represents an actual term in Erlang, and is only valid for a single call into dotnet - these are commonly passed into the system from Erlang but there *are* ways of constructing them using the Erlang.NET API. This is special low level stuff and should be avoided.
