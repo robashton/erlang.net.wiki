@@ -40,7 +40,7 @@ Apart from this, Erlang.NET also performs the following conversions:
 
 What do we mean by specifying? Well our app *could* look like this
 
-```
+```csharp
 public class MyApp : IApp<String> {
   public Object Start(String name) { return null; }
 }
@@ -62,7 +62,7 @@ Both of these will result in a string being passed into the Start function.
 
 We *could* specify that we want an Atom
 
-```
+```csharp
 public class MyApp : IApp<Atom> {
   public Object Start(Atom name) { return null; }
 }
@@ -72,7 +72,7 @@ In which point, the version with the string list will just crash because the wro
 
 We could also just not specify at all, at which point we'd have to use introspection to work out what we've been given
 
-```
+```csharp
 public class MyApp : IApp<Object> {
   public Object Start(Object name) { 
     if (name is Atom) { }
@@ -82,7 +82,7 @@ public class MyApp : IApp<Object> {
 
 We can also skip the automatic side of this entirely and just get the term directly and do our own conversion
 
-```
+```csharp
 public class MyApp : IApp<ErlNifTerm> {
   public Object Start(ErlNifTerm term) { 
     String name = Erlang.Coerce<String>(term);
@@ -92,3 +92,11 @@ public class MyApp : IApp<ErlNifTerm> {
 ```
 
 Under the hood this is what the runtime is doing anyway, so this should be avoided unless strictly necessary. These *ErlNifTerm*s should not be stored anywhere or kept in between calls into dotnet, or *bad things will happen*.
+
+Ditto the other direction
+
+```csharp
+  ErlNifTerm t = Erlang.ExtractAuto("Hello");
+```
+
+But *please* don't use this unless you really know what you're doing.
