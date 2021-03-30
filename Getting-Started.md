@@ -56,3 +56,4 @@ And now, from Erlang, we can invoke that application by writing the following li
   io:format(user, "Result: ~p~n", [ Result ]);
 ```
 
+The next thing you'll want to learn how to do is pass values to this application, thankfully there is a wiki page for that.
