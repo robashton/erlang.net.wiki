@@ -8,7 +8,7 @@ It makes sense therefore to use the Erlang modules for these things if we can.
 
 Every single Erlang module is available under *Erlang.Modules*, converted from *snake_case* into *PascalCase* and doing all of automatic conversion from .NET types to Erlang types (although creating ErlNifTerms manually and passing these in is absolutely supported).
 
-```
+```csharp
 var result = Erlang.Modules.File.WriteFile("foo.txt",  Encoding.ASCII.GetBytes("file content"));
 ```
 
