@@ -138,3 +138,14 @@ Current = gen_server:call(Pid, get). %% 0
 
 ```
 
+It's safe to read and write those member variables because there is a single process allowed to operate over the data so it doesn't make any difference. Obviously if you somehow pass a reference of this class to something else and start playing with things out-of-process then that safety goes away (This is possible, but it's not documented because I don't want you to do it).
+
+Anyway that's Genservers, you have the following types in play
+
+- GenServer: Launcher for gen servers
+- IHandleInfo<TMsg>: Defines a callback for handle_info callbacks
+- IHandleCall<TMsg>: Defines a callback for handle_call
+- IHandleCast<TMsg>: Defines a callback for handle_cast
+- ITerminate: Defines a handler for shutdown
+
+- HandleInfoContext/HandleCallContext/HandleCastContext: These are passed into the various callback, and methods on these contexts can be used to produce a valid return value.
