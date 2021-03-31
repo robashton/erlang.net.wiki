@@ -7,3 +7,4 @@ Host the .NET VM inside the Erlang VM, hopefully this wiki will answer all of yo
 - [Type Conversion](Type-Conversion)
 - [Processes](Processes)
 - [Genservers](GenServers)
+- [Erlang Modules](ErlangModules)
