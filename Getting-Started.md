@@ -1,3 +1,11 @@
+### Pre-requisites
+
+- Erlang (OTP21+ please)
+- .NET Core 5.0.0+
+- g++/gcc/etc you know
+
+Anyway...
+
 Because we're working with two VMs, we needed to pick one to own the other. Erlang is older so wins through seniority (Ok, boomer).
 
 The rough idea here is that we will
